@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020645-3308-AchterbergVanMieghemSDESubmodularity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ and $H$ be simple undirected unweighted graphs on the same finite vertex set $V$. Let $U$ and $I$ be the graphs on $V$ with edge sets $E(G)\\cup E(H)$ and $E(G)\\cap E(H)$, respectively. For each $K\\in\\{G,H,U,I\\}$, assume that $K$ is nonregular and has a finite spectral degree exponent $q_K\\ge 2$. This exponent satisfies\n\n$$\n\\lambda_1(K)=\\left(\\frac{1}{|V|}\\sum_{v\\in V}d_K(v)^{q_K}\\right)^{1/q_K},\n$$\n\nwhere $d_K(v)$ is the degree of $v$ and $\\lambda_1(K)$ is the largest eigenvalue of the adjacency matrix of $K$.\n\nDoes the submodular inequality\n\n$$\nq_U+q_I\\le q_G+q_H\n$$\n\nhold for every such choice of $V$, $G$, $H$, and exponents?",
+          "title": "Edge-set submodularity of the spectral degree exponent",
+          "value": "The exponent couples the largest adjacency eigenvalue with the degree sequence. Submodularity would constrain how those features jointly affect the exponent when the edges of a network change."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 是同一有限顶点集 $V$ 上的无向无权简单图。令 $U$ 和 $I$ 分别为 $V$ 上以 $E(G)\\cup E(H)$ 和 $E(G)\\cap E(H)$ 为边集的图。对每个 $K\\in\\{G,H,U,I\\}$，假设 $K$ 非正则，且有有限的谱度指数 $q_K\\ge 2$。该指数满足\n\n$$\n\\lambda_1(K)=\\left(\\frac{1}{|V|}\\sum_{v\\in V}d_K(v)^{q_K}\\right)^{1/q_K},\n$$\n\n其中 $d_K(v)$ 是顶点 $v$ 在 $K$ 中的度，$\\lambda_1(K)$ 是 $K$ 的邻接矩阵的最大特征值。\n\n对所有满足上述条件的 $V$、$G$、$H$ 和指数，次模不等式\n\n$$\nq_U+q_I\\le q_G+q_H\n$$\n\n是否恒成立？",
+          "title": "谱度指数关于边集的次模性",
+          "value": "谱度指数联系了邻接矩阵的最大特征值与度序列。次模性将约束网络边集变化时这两者对谱度指数的共同影响。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Massimo A. Achterberg",
+          "Piet Van Mieghem"
+        ],
+        "locator": "arXiv:2502.01815v1, §7, p. 15, final paragraph (“whether the SDE is submodular”). The definition is on p. 1, Definition 2.1 and Eq. (2.1), and the exponent range is on p. 2, Theorem 2.2.",
+        "path": "README.md",
+        "prior_credit": "Achterberg and Van Mieghem posed the submodularity question in §7. TrureTuring issue #19958 specifies the fixed-vertex edge-set interpretation. The pinned TrureTuring declaration refutes the universal inequality using five-vertex unweighted graphs whose four exponents are finite.",
+        "revision": "cd2252b3a4d0fd579b6361cf683edfa08952ece7",
+        "sha256": "d481dd89727f0b86f3c7660f2a0adab27f1202d2326ae2f24182d0651c667bc6"
+      },
+      "state": "preparing",
+      "target_digest": "591e3c6a9dc0e6c27e22ac8731defd06efcec46ac84fa414ce862c6846ecdd65"
+    }
+  }
 }
