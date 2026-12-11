@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The vertex count may be zero in the binder. The later nonregularity premise rules out that case.",
+      "clause": "common-finite-vertex-set",
+      "conclusion": "The last inequality therefore compares graphs that differ only in edges on a common set of vertices.",
+      "definitions": "Relabeling a finite vertex set by consecutive indices preserves degrees, adjacency eigenvalues and the edge operations.",
+      "dependencies": "The vertex and graph domains use Mathlib finite types and simple graphs.",
+      "hypotheses": "A common domain is built into the types of both graphs. Simplicity and undirectedness are built into the adjacency relation.",
+      "nonvacuity": "The upstream example instantiates the common vertex count with five and supplies two explicit graphs.",
+      "quantifiers": "Every natural vertex count and every pair of simple graphs on those indices are universally bound.",
+      "scope_and_credit": "Definition 2.1 allows nonnegative edge weights. This edge-set interpretation takes unit weights on present edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Intersection can remove the last edge incident to a vertex. That vertex remains in the graph and its degree becomes zero.",
+      "clause": "edge-union-and-intersection",
+      "conclusion": "The terms on the left of the final inequality are the exponents of these two derived graphs.",
+      "definitions": "Join uses the disjunction of adjacency relations and meet uses their conjunction, giving the edge union and edge intersection.",
+      "dependencies": "These operations come from the lattice on Mathlib simple graphs over a fixed vertex type.",
+      "hypotheses": "The two further exponent predicates apply to the derived graphs, with the union exponent first and the intersection exponent second.",
+      "nonvacuity": "The pinned result identifies the join and meet of its distinct single-edge additions with two explicit admissible graphs.",
+      "quantifiers": "For each pair of input graphs the union and intersection are determined, with all vertices retained.",
+      "scope_and_credit": "The exact edge ground set is specified in Trureturing issue 19958. Section 7 asks about submodularity without fixing a ground set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph on an empty vertex set satisfies the common-degree test vacuously. A graph with isolated and positive-degree vertices can pass nonregularity.",
+      "clause": "nonregularity",
+      "conclusion": "When one of the four graphs is regular, that choice supplies no instance of the required submodular inequality.",
+      "definitions": "A regular graph admits a natural number equal to every vertex degree. The exponent predicate negates that property.",
+      "dependencies": "The predicate uses SimpleGraph.IsRegularOfDegree. Definition 2.1 and the start of Section 3 explain the exclusion.",
+      "hypotheses": "Each original graph and each graph produced by the two edge operations must pass the nonregularity test.",
+      "nonvacuity": "The four explicit five-vertex graphs have varying degrees, and the pinned result supplies their nonregularity proofs.",
+      "quantifiers": "The common-degree test is applied separately to every graph that enters the exponent comparison.",
+      "scope_and_credit": "Achterberg and Van Mieghem's definition excludes graphs for which the degree mean is independent of the exponent by regularity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint two is included. The extended value infinity in Theorem 2.2 is outside this target.",
+      "clause": "finite-real-exponents",
+      "conclusion": "The final comparison adds finite real values, so the inequality is an ordinary real inequality.",
+      "definitions": "Finiteness is represented by the real type. The closed lower endpoint is represented by the order relation.",
+      "dependencies": "Theorem 2.2 explains the lower bound. Real numbers supply the domain of the Lean exponent parameter.",
+      "hypotheses": "Every exponent must satisfy the lower bound together with nonregularity and the spectral equality for its graph.",
+      "nonvacuity": "The upstream witnesses are finite and occur between two and four, on both sides of three.",
+      "quantifiers": "Four real exponents are universally bound, with an implication from the corresponding exponent conditions for all four.",
+      "scope_and_credit": "The preprint credits Hofmeister's thesis for existence and uniqueness in the unweighted case. The target compares any witnesses to the defining equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex contributes its zero degree for the positive exponents allowed here and remains part of the vertex count.",
+      "clause": "degree-power-mean",
+      "conclusion": "The normalized power mean is the right-hand side of the defining equation for each of the four exponents.",
+      "definitions": "The inner power uses each vertex degree cast to a real number. The sum is divided by the vertex count and raised to the reciprocal exponent.",
+      "dependencies": "The mean uses finite sums and real powers from Mathlib. Equation 2.1 on page 1 gives the same normalization and powers.",
+      "hypotheses": "Nonregularity ensures a positive vertex count, and the lower bound on the exponent makes its reciprocal defined in the intended arithmetic.",
+      "nonvacuity": "The source equation and the Lean mean apply to the four explicit five-vertex graphs and each finite exponent certified upstream.",
+      "quantifiers": "For each graph and candidate exponent, the finite summation ranges over all vertices of the common index set.",
+      "scope_and_credit": "Achterberg and Van Mieghem write the mean using weighted degrees. With unit weights the degrees are ordinary graph degrees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Disconnected graphs have the same largest-eigenvalue interpretation. The nonregularity premise excludes the empty vertex set.",
+      "clause": "largest-adjacency-eigenvalue",
+      "conclusion": "The exponent predicate equates the largest adjacency eigenvalue with the degree power mean for the same graph.",
+      "definitions": "A finite nonempty undirected graph has a real symmetric adjacency matrix. The supremum of its real spectrum is its largest eigenvalue.",
+      "dependencies": "The target uses Mathlib adjacency matrices and real spectrum. The preprint defines the spectral radius by the largest eigenvalue immediately before Definition 2.1.",
+      "hypotheses": "The shared vertex set is nonempty on the admissible domain. SimpleGraph makes the adjacency matrix symmetric.",
+      "nonvacuity": "The pinned refutation supplies the spectral equality for each of its four chosen graphs and exponents.",
+      "quantifiers": "The spectral equality is imposed separately for each graph and its respective candidate exponent.",
+      "scope_and_credit": "The largest-eigenvalue convention belongs to the original preprint. The fixed result reuses this definition in its unweighted specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula only needs to be evaluated on choices where all four exponents are finite and all four graphs are nonregular.",
+      "clause": "four-exponent-premises",
+      "conclusion": "Once all four premises hold, the universal proposition demands the stated comparison for that instance.",
+      "definitions": "Each of the four exponent predicates expands to nonregularity, the lower bound and the spectral equality.",
+      "dependencies": "The hypotheses use the earlier frozen exponent predicate. The proof of their simultaneous attainability is in the pinned result.",
+      "hypotheses": "The premises associate the exponents in order with the first graph, second graph, edge union and edge intersection.",
+      "nonvacuity": "The pinned counterexample has a witness for every one of the four antecedents, including the union and intersection.",
+      "quantifiers": "All four real values are universally quantified. The chained implications express the joint hypothesis needed for the comparison.",
+      "scope_and_credit": "This four-graph condition is the finite-exponent scope of the registered edge-set interpretation of the authors' question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order allows equality, for example with the same admissible graph and exponent in all four positions.",
+      "clause": "submodular-inequality",
+      "conclusion": "The comparison is inclusive and requires that the sum for the union and intersection be at most the sum for the input graphs.",
+      "definitions": "The union and intersection exponents form the left sum. The first and second input graph exponents form the right sum.",
+      "dependencies": "The conclusion uses real addition and order. The pinned Trureturing declaration proves the negation of the universal target.",
+      "hypotheses": "Both input graphs and both graphs formed by the edge operations must have the designated finite nonregular exponents.",
+      "nonvacuity": "The pinned five-vertex instance has the two input exponents below three and the union and intersection exponents above three.",
+      "quantifiers": "The inequality is under the universal binders for the shared size, the two graphs and the four exponents.",
+      "scope_and_credit": "The authors pose the submodularity question in Section 7. The formal negative answer belongs to the pinned Trureturing result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21928a82c129a89f5be9b7871683fb8e989f9dff4595c12d155f6d8dc1e2db66",
+  "repository": "lean4human/L4H-20261210-020645-3308-AchterbergVanMieghemSDESubmodularity",
+  "reviewer_operation": "site-review-Qdyf5Lo7hgiWjUDtGnkrDKAHn7ziyz5-h1sAuIiGw3Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 7, page 15 explicitly asks whether the spectral degree exponent is submodular. Definition 2.1, equation 2.1 and Theorem 2.2 determine the graph invariant and range. Trureturing issue 19958 fixes the ground set of potential edges on a shared finite vertex set. The frozen manuscript states the unweighted restriction with four finite exponents. The clauses cover the universal domain, both edge operations, the four instances of the exponent predicate, the degree mean and spectral equality, and the direction of the submodular inequality. The pinned counterexample concerns precisely this restriction of the edge-set question.",
+  "source_digest": "d481dd89727f0b86f3c7660f2a0adab27f1202d2326ae2f24182d0651c667bc6",
+  "target_id": "proposition"
+}
