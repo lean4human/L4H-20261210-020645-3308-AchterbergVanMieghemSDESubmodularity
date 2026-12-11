@@ -24,6 +24,30 @@
           "value": "谱度指数联系了邻接矩阵的最大特征值与度序列。次模性将约束网络边集变化时这两者对谱度指数的共同影响。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonregularity excludes the empty vertex set and any regular graph in the four positions. Isolated vertices remain in the mean. The lower endpoint two is included and the infinite exponent lies outside the finite real domain.",
+        "correspondence": {
+          "conclusion": "For every choice satisfying those premises, the sum of the union and intersection exponents is at most the sum of the original two exponents.",
+          "correspondence": "Relabel a shared finite vertex set by consecutive indices. SimpleGraph encodes the unweighted adjacency relation, the graph lattice gives the edge operations, and the real adjacency spectrum and real powers give the stated equation.",
+          "definitions": "Definition 2.1 and equation 2.1 use the largest adjacency eigenvalue and the degree power mean. Theorem 2.2 gives the lower endpoint two. The Lean predicate restricts the exponent to finite real values and excludes regular graphs.",
+          "hypotheses": "Both graphs have the same finite vertex set. Each graph, their edge union and their edge intersection is nonregular and comes with a finite real exponent satisfying the spectral equation and the lower bound.",
+          "reviewer": "site-review-Qdyf5Lo7hgiWjUDtGnkrDKAHn7ziyz5-h1sAuIiGw3Q",
+          "scope": "The paper includes nonnegative edge weights and allows infinite exponents. The frozen version tests unweighted fixed-vertex edge sets with finite exponents in all four positions. A counterexample in this class also defeats any universal edge-set assertion containing these instances.",
+          "source_statement": "Section 7, page 15 of arXiv version one asks whether the spectral degree exponent is submodular. The manuscript specifies the edge-set interpretation registered in Trureturing issue 19958."
+        },
+        "dependencies": "The target uses Mathlib simple graphs, degree, real power, and real spectrum. Definition 2.1 and Theorem 2.2 explain its formulation. The pinned Trureturing refutation supplies a separate result about the target.",
+        "domains": "The vertex count is a natural number. Both graphs share its finite index type. All graph degrees are counted in natural numbers and cast to real numbers for the power mean. All four exponents range over real numbers.",
+        "evidence": {
+          "audit_sha256": "253961cb950c7246b0f9f2d03022f220b2e629d399691e25129943ed33e04e92",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21928a82c129a89f5be9b7871683fb8e989f9dff4595c12d155f6d8dc1e2db66"
+        },
+        "nonvacuity": "The pinned five-vertex example supplies four nonregular graphs and finite exponents for both original graphs, their union and their intersection. The conjunction of the hypotheses is attainable.",
+        "preparer": "site-publication-cd2252b3a4d0fd579b6361cf683edfa08952ece7",
+        "reviewer": "site-review-Qdyf5Lo7hgiWjUDtGnkrDKAHn7ziyz5-h1sAuIiGw3Q",
+        "source_sha256": "d481dd89727f0b86f3c7660f2a0adab27f1202d2326ae2f24182d0651c667bc6",
+        "target_digest": "591e3c6a9dc0e6c27e22ac8731defd06efcec46ac84fa414ce862c6846ecdd65"
+      },
       "source": {
         "authors": [
           "Massimo A. Achterberg",
@@ -35,7 +59,7 @@
         "revision": "cd2252b3a4d0fd579b6361cf683edfa08952ece7",
         "sha256": "d481dd89727f0b86f3c7660f2a0adab27f1202d2326ae2f24182d0651c667bc6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "591e3c6a9dc0e6c27e22ac8731defd06efcec46ac84fa414ce862c6846ecdd65"
     }
   }
