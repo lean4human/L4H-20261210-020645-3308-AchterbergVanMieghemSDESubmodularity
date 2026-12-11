@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ and $H$ be simple undirected unweighted graphs on the same finite vertex set $V$.",
+      "id": "common-finite-vertex-set",
+      "lean_fragment": "∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (qG qH qU qI : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $U$ and $I$ be the graphs on $V$ with edge sets $E(G)\\cup E(H)$ and $E(G)\\cap E(H)$, respectively.",
+      "id": "edge-union-and-intersection",
+      "lean_fragment": "AchterbergVanMieghemSDE.IsSpectralDegreeExponent (G ⊔ H) qU →\n    AchterbergVanMieghemSDE.IsSpectralDegreeExponent (G ⊓ H) qI →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each of the four graphs is nonregular and has a spectral degree exponent in $[2,\\infty)$.",
+      "id": "nonregularity",
+      "lean_fragment": "def AchterbergVanMieghemSDE.IsRegular {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ r, G.IsRegularOfDegree r\n\nopen Classical in\n/-- A finite spectral degree exponent of a nonregular graph. -/\ndef AchterbergVanMieghemSDE.IsSpectralDegreeExponent {n : ℕ}\n    (G : SimpleGraph (Fin n)) (q : ℝ) : Prop :=\n  ¬ AchterbergVanMieghemSDE.IsRegular G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $K\\in\\{G,H,U,I\\}$, assume that $K$ is nonregular and has a finite spectral degree exponent $q_K\\ge 2$.",
+      "id": "finite-real-exponents",
+      "lean_fragment": "(G : SimpleGraph (Fin n)) (q : ℝ) : Prop :=\n  ¬ AchterbergVanMieghemSDE.IsRegular G ∧\n    2 ≤ q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lambda_1(K)=\\left(\\frac{1}{|V|}\\sum_{v\\in V}d_K(v)^{q_K}\\right)^{1/q_K},",
+      "id": "degree-power-mean",
+      "lean_fragment": "((1 / n : ℝ) * ∑ v, (G.degree v : ℝ) ^ q) ^ (1 / q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $d_K(v)$ is the degree of $v$ and $\\lambda_1(K)$ is the largest eigenvalue of the adjacency matrix of $K$.",
+      "id": "largest-adjacency-eigenvalue",
+      "lean_fragment": "sSup (spectrum ℝ (G.adjMatrix ℝ)) = AchterbergVanMieghemSDE.degreePowerMean G q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $K\\in\\{G,H,U,I\\}$, assume that $K$ is nonregular and has a finite spectral degree exponent $q_K\\ge 2$.",
+      "id": "four-exponent-premises",
+      "lean_fragment": "AchterbergVanMieghemSDE.IsSpectralDegreeExponent G qG →\n    AchterbergVanMieghemSDE.IsSpectralDegreeExponent H qH →\n    AchterbergVanMieghemSDE.IsSpectralDegreeExponent (G ⊔ H) qU →\n    AchterbergVanMieghemSDE.IsSpectralDegreeExponent (G ⊓ H) qI →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the submodular inequality\n\n$$\nq_U+q_I\\le q_G+q_H\n$$\n\nhold for every such choice of $V$, $G$, $H$, and exponents?",
+      "id": "submodular-inequality",
+      "lean_fragment": "qU + qI ≤ qG + qH",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd2252b3a4d0fd579b6361cf683edfa08952ece7",
+  "reading": {
+    "en": {
+      "contribution": "This target makes the edge-set question precise for finite unweighted simple graphs with four finite exponents. The recorded five-vertex counterexample supplies admissible exponents for all four graphs and violates the required inequality.",
+      "credit": "Massimo A. Achterberg and Piet Van Mieghem ask the submodularity question in the conclusion of their 2025 preprint. They credit Michael Hofmeister with the unweighted spectral mean characteristic and its existence and uniqueness. Trureturing issue 19958 specifies the fixed-vertex edge interpretation, and the pinned Trureturing declaration supplies the formal counterexample.",
+      "motivation": "The spectral degree exponent links the degree sequence to the largest adjacency eigenvalue. Achterberg and Van Mieghem ask whether it is submodular. On a fixed vertex set, submodularity would bound the total exponent of the edge union and intersection by the total for the two starting graphs.",
+      "statement": "Let $G$ and $H$ be simple undirected unweighted graphs on the same finite vertex set $V$. Let $U$ and $I$ be the graphs on $V$ with edge sets $E(G)\\cup E(H)$ and $E(G)\\cap E(H)$, respectively. For each $K\\in\\{G,H,U,I\\}$, assume that $K$ is nonregular and has a finite spectral degree exponent $q_K\\ge 2$. This exponent satisfies\n\n$$\n\\lambda_1(K)=\\left(\\frac{1}{|V|}\\sum_{v\\in V}d_K(v)^{q_K}\\right)^{1/q_K},\n$$\n\nwhere $d_K(v)$ is the degree of $v$ and $\\lambda_1(K)$ is the largest eigenvalue of the adjacency matrix of $K$.\n\nDoes the submodular inequality\n\n$$\nq_U+q_I\\le q_G+q_H\n$$\n\nhold for every such choice of $V$, $G$, $H$, and exponents?",
+      "title": "Edge-set submodularity of the spectral degree exponent"
+    },
+    "zh": {
+      "contribution": "本题明确考察有限无权简单图的边集次模性，要求四张图的谱度指数都有限。档案中的五顶点反例为四张图都给出了满足定义的指数，并违反所问的不等式。",
+      "credit": "Massimo A. Achterberg 与 Piet Van Mieghem 在二〇二五年预印本结论中提出次模性问题，并将无权图上的谱平均特征及其存在唯一性归功于 Michael Hofmeister。Trureturing 第 19958 号议题明确了固定顶点集上的边集解释，固定版本中的声明给出了形式化反例。",
+      "motivation": "谱度指数把图的度序列与邻接矩阵的最大特征值联系起来。Achterberg 与 Van Mieghem 提问它是否具有次模性。在固定顶点集上，这一性质要求边集并图和交图的谱度指数之和至多等于原来两图的指数之和。",
+      "statement": "设 $G$ 和 $H$ 是同一有限顶点集 $V$ 上的无向无权简单图。令 $U$ 和 $I$ 分别为 $V$ 上以 $E(G)\\cup E(H)$ 和 $E(G)\\cap E(H)$ 为边集的图。对每个 $K\\in\\{G,H,U,I\\}$，假设 $K$ 非正则，且有有限的谱度指数 $q_K\\ge 2$。该指数满足\n\n$$\n\\lambda_1(K)=\\left(\\frac{1}{|V|}\\sum_{v\\in V}d_K(v)^{q_K}\\right)^{1/q_K},\n$$\n\n其中 $d_K(v)$ 是顶点 $v$ 在 $K$ 中的度，$\\lambda_1(K)$ 是 $K$ 的邻接矩阵的最大特征值。\n\n对所有满足上述条件的 $V$、$G$、$H$ 和指数，次模不等式\n\n$$\nq_U+q_I\\le q_G+q_H\n$$\n\n是否恒成立？",
+      "title": "谱度指数关于边集的次模性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020645-3308-AchterbergVanMieghemSDESubmodularity",
+  "review_scope": {
+    "boundary_cases": "Nonregularity excludes the empty vertex set and any regular graph in the four positions. Isolated vertices remain in the mean. The lower endpoint two is included and the infinite exponent lies outside the finite real domain.",
+    "correspondence": {
+      "conclusion": "For every choice satisfying those premises, the sum of the union and intersection exponents is at most the sum of the original two exponents.",
+      "correspondence": "Relabel a shared finite vertex set by consecutive indices. SimpleGraph encodes the unweighted adjacency relation, the graph lattice gives the edge operations, and the real adjacency spectrum and real powers give the stated equation.",
+      "definitions": "Definition 2.1 and equation 2.1 use the largest adjacency eigenvalue and the degree power mean. Theorem 2.2 gives the lower endpoint two. The Lean predicate restricts the exponent to finite real values and excludes regular graphs.",
+      "hypotheses": "Both graphs have the same finite vertex set. Each graph, their edge union and their edge intersection is nonregular and comes with a finite real exponent satisfying the spectral equation and the lower bound.",
+      "reviewer": "site-review-Qdyf5Lo7hgiWjUDtGnkrDKAHn7ziyz5-h1sAuIiGw3Q",
+      "scope": "The paper includes nonnegative edge weights and allows infinite exponents. The frozen version tests unweighted fixed-vertex edge sets with finite exponents in all four positions. A counterexample in this class also defeats any universal edge-set assertion containing these instances.",
+      "source_statement": "Section 7, page 15 of arXiv version one asks whether the spectral degree exponent is submodular. The manuscript specifies the edge-set interpretation registered in Trureturing issue 19958."
+    },
+    "dependencies": "The target uses Mathlib simple graphs, degree, real power, and real spectrum. Definition 2.1 and Theorem 2.2 explain its formulation. The pinned Trureturing refutation supplies a separate result about the target.",
+    "domains": "The vertex count is a natural number. Both graphs share its finite index type. All graph degrees are counted in natural numbers and cast to real numbers for the power mean. All four exponents range over real numbers.",
+    "nonvacuity": "The pinned five-vertex example supplies four nonregular graphs and finite exponents for both original graphs, their union and their intersection. The conjunction of the hypotheses is attainable.",
+    "preparer": "site-publication-cd2252b3a4d0fd579b6361cf683edfa08952ece7",
+    "reviewer": "site-review-Qdyf5Lo7hgiWjUDtGnkrDKAHn7ziyz5-h1sAuIiGw3Q",
+    "source_sha256": "d481dd89727f0b86f3c7660f2a0adab27f1202d2326ae2f24182d0651c667bc6",
+    "target_digest": "591e3c6a9dc0e6c27e22ac8731defd06efcec46ac84fa414ce862c6846ecdd65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Massimo A. Achterberg",
+      "Piet Van Mieghem"
+    ],
+    "locator": "arXiv:2502.01815v1, §7, p. 15, final paragraph (“whether the SDE is submodular”). The definition is on p. 1, Definition 2.1 and Eq. (2.1), and the exponent range is on p. 2, Theorem 2.2.",
+    "path": "README.md",
+    "prior_credit": "Achterberg and Van Mieghem posed the submodularity question in §7. TrureTuring issue #19958 specifies the fixed-vertex edge-set interpretation. The pinned TrureTuring declaration refutes the universal inequality using five-vertex unweighted graphs whose four exponents are finite.",
+    "revision": "cd2252b3a4d0fd579b6361cf683edfa08952ece7",
+    "sha256": "d481dd89727f0b86f3c7660f2a0adab27f1202d2326ae2f24182d0651c667bc6"
+  },
+  "source_digest": "d481dd89727f0b86f3c7660f2a0adab27f1202d2326ae2f24182d0651c667bc6",
+  "sources": {
+    "README.md": {
+      "sha256": "d481dd89727f0b86f3c7660f2a0adab27f1202d2326ae2f24182d0651c667bc6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped BigOperators\n\nopen Classical in\n/-- The degree power mean from Eq. (2.1). -/\nnoncomputable def AchterbergVanMieghemSDE.degreePowerMean {n : ℕ}\n    (G : SimpleGraph (Fin n)) (q : ℝ) : ℝ :=\n  ((1 / n : ℝ) * ∑ v, (G.degree v : ℝ) ^ q) ^ (1 / q)\n\nopen Classical in\n/-- All vertices have a common degree. -/\ndef AchterbergVanMieghemSDE.IsRegular {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ r, G.IsRegularOfDegree r\n\nopen Classical in\n/-- A finite spectral degree exponent of a nonregular graph. -/\ndef AchterbergVanMieghemSDE.IsSpectralDegreeExponent {n : ℕ}\n    (G : SimpleGraph (Fin n)) (q : ℝ) : Prop :=\n  ¬ AchterbergVanMieghemSDE.IsRegular G ∧\n    2 ≤ q ∧\n    sSup (spectrum ℝ (G.adjMatrix ℝ)) = AchterbergVanMieghemSDE.degreePowerMean G q\n\n/-- Submodularity on edge sets of simple graphs on a common vertex set. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G H : SimpleGraph (Fin n)) (qG qH qU qI : ℝ),\n    AchterbergVanMieghemSDE.IsSpectralDegreeExponent G qG →\n    AchterbergVanMieghemSDE.IsSpectralDegreeExponent H qH →\n    AchterbergVanMieghemSDE.IsSpectralDegreeExponent (G ⊔ H) qU →\n    AchterbergVanMieghemSDE.IsSpectralDegreeExponent (G ⊓ H) qI →\n    qU + qI ≤ qG + qH\n",
+    "state": "preparing",
+    "target_digest": "591e3c6a9dc0e6c27e22ac8731defd06efcec46ac84fa414ce862c6846ecdd65"
+  },
+  "target_id": "proposition"
+}
